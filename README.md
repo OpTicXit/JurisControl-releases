@@ -43,6 +43,8 @@ Expedix se mantiene al día solo:
 - Cuando la descarga termina, aparece una notificación de Windows y el botón de la barra lateral cambia a **"Instalar versión X.Y.Z"**.
 - Al pulsarlo, el programa se cierra, instala la nueva versión y vuelve a abrirse. Si prefiere no reiniciar en ese momento, la actualización se instala la próxima vez que cierre Expedix por completo.
 
+Si una actualización es **urgente** (corrige un problema importante), Expedix la anuncia en el centro de la pantalla con un botón **Instalar ahora**, incluso en la pantalla de inicio de sesión.
+
 **Buscar una actualización a mano:**
 - Botón **Buscar actualizaciones**, en la parte inferior de la barra lateral.
 - **Configuración → Actualizaciones → Buscar actualizaciones**, donde también se ve el estado (buscando, descargando, al día).
@@ -112,6 +114,7 @@ Términos sugeridos por área (orientativos; el abogado siempre puede cambiarlos
 - Adjunte PDF, Word, Excel, imágenes, correos y otros archivos a cada expediente y, si quiere, a una etapa.
 - Categorías: poder, documento de identidad, historia clínica, dictamen, fallo o auto, recurso, comprobante de pago, contrato de honorarios, entre otras.
 - Puede adjuntar **cualquier tipo de archivo**. El programa guarda **una copia** en `Documentos\Expedix Anexos\<nombre del cliente>\`, así que puede mover o borrar el original sin perder el anexo.
+- **Importar archivos:** en **Archivos › Importar archivos** puede traer documentos de cualquier tipo sin tener todavía un expediente. Al crear un expediente, marque cuáles le pertenecen y pasan a la carpeta del cliente; también puede agregarlos a un expediente existente.
 - **Apartado Archivos:** todos los documentos, organizados por cliente. Se ven dentro de Expedix (PDF, imágenes, audios, videos y textos); los demás, como Word o Excel, se abren con el programa del computador.
 - **Servicio al cliente:** el botón **Soporte por WhatsApp** (barra lateral, Configuración y pantalla de acceso) abre una conversación con el +57 302 443 2590.
 - **Buscador** (menú **Buscar** o **Ctrl + F**): encuentra clientes, expedientes y documentos escribiendo cualquier dato (nombre, cédula, radicado, entidad, nombre del archivo, descripción…), con o sin tildes. Puede filtrar solo documentos o una categoría para verlos todos organizados, del más reciente al más antiguo.
