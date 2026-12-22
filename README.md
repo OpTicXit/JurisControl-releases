@@ -4,9 +4,9 @@
 
 Aplicación de escritorio para **Windows** dirigida a abogados colombianos. Con ella puede llevar el control de sus expedientes, las etapas de cada proceso con su fecha de inicio y su fecha final, los documentos anexos y los **vencimientos de términos**. Le avisa con **notificaciones de Windows** antes de que un término venza.
 
-Funciona **sin internet** y guarda la información en su computador. Solo necesita conexión para actualizarse y para las funciones de compartir, que son **opcionales**: el portal del cliente, usar su cuenta en varios equipos y trabajar con otros abogados. Lo que se comparte viaja **cifrado**.
+Funciona **sin internet** y guarda la información en su computador. Solo necesita conexión para actualizarse y para las funciones de compartir, que son **opcionales**: el portal del cliente, usar su cuenta en varios equipos, conversar y trabajar con otros abogados. Lo que se comparte viaja **cifrado**.
 
-Este documento corresponde a la versión **1.21.0**. Los cambios de cada versión están en [Publicaciones](https://github.com/OpTicXit/JurisControl-releases/releases).
+Este documento corresponde a la versión **1.22.0**. Los cambios de cada versión están en [Publicaciones](https://github.com/OpTicXit/JurisControl-releases/releases).
 
 > **Antes se llamaba JurisControl.** Si ya lo tenía instalado, se actualiza solo a Expedix y conserva sus cuentas, expedientes y documentos.
 
@@ -169,11 +169,12 @@ Términos sugeridos por área (orientativos; el abogado siempre puede cambiarlos
 
 ## 4. Compartir y trabajar con otros
 
-Todo esto es **opcional** y necesita internet, salvo *Pasar expedientes*. El portal se activa en la ficha de cada expediente; lo demás, en **Configuración → Trabajar con otros**.
+Todo esto es **opcional** y necesita internet, salvo *Pasar expedientes*. El portal se activa en la ficha de cada expediente; los mensajes, en el menú **Mensajes**; lo demás, en **Configuración → Trabajar con otros**.
 
 | Si quiere… | Use | Qué pasa |
 |---|---|---|
 | Que su cliente vea cómo va el caso | **Portal del cliente** | Consulta etapas, estado y una nota suya en una página web |
+| Conversar con otros abogados | **Mensajes** | Agrega amigos con un código y se escriben, sin compartir expedientes |
 | Usar su cuenta en dos o más computadores suyos | **Usar en varios equipos** | Los expedientes se mantienen al día solos |
 | Que los abogados de su oficina vean y editen todo | **Asociar cuentas** | Hasta 6 cuentas comparten todos los expedientes |
 | Que otro abogado revise sus expedientes por un rato | **Compartir expedientes** | Acceso por 4 horas, de solo lectura si usted no autoriza más |
@@ -184,6 +185,16 @@ Todo esto es **opcional** y necesita internet, salvo *Pasar expedientes*. El por
 - El cliente entra con un **código** y una **clave** que usted le envía, por ejemplo por WhatsApp. Es gratis para los dos.
 - También puede **enviarle documentos**: hasta 10 archivos por envío, de máximo 8 MB cada uno. Llegan a su **Bandeja de entrada**.
 - Puede dejar de compartir o cambiar la clave cuando quiera.
+
+**Mensajes y amigos**
+- En **Mensajes**, escriba el nombre que verán sus colegas y pulse **Activar mensajes**. Recibe un **código de amigo** como `9CAV-9662-AUEP-CJC6`.
+- Para agregar a alguien, pulse **Agregar amigo** y escriba su código. Solo pueden conversar cuando esa persona acepte la solicitud.
+- **No hay directorio:** solo lo encuentra quien tenga su código. Puede cambiarlo cuando quiera sin perder a sus amigos.
+- **Expedix no comprueba los nombres.** Acepte solo a quien conozca; en la solicitud aparece el código para confirmarlo por otro medio.
+- Con la conversación abierta, los mensajes llegan en unos 3 segundos; con Expedix a la vista, en unos 15, y en segundo plano, en cerca de un minuto. Sin internet, salen al volver la conexión.
+- Puede poner apodos, favoritos, silenciar, mostrarse **Ocupado** o **Invisible**, bloquear, buscar en la conversación y borrar un mensaje para los dos. "Leído" viene apagado.
+- Límites: 200 amigos, 20 solicitudes al día y 2.000 caracteres por mensaje. Solo texto: todavía no se envían archivos ni hay grupos.
+- Los mensajes esperan **30 días** en el servidor. Un computador que pase más tiempo sin conectarse no recibe los anteriores.
 
 **Usar en varios equipos**
 - Actívelo en el primer computador y, en el otro, elija **Ya tengo cuenta en otro equipo** en la pantalla de inicio.
@@ -225,6 +236,7 @@ Todo esto es **opcional** y necesita internet, salvo *Pasar expedientes*. El por
 | Qué | Dónde | ¿Cifrado? |
 |---|---|---|
 | Expedientes, etapas, recordatorios y configuración | `%APPDATA%\Expedix\cuentas\<cuenta>\datos.json` | Sí |
+| Conversaciones con otros abogados | `chat.json`, en la carpeta de la cuenta | Sí |
 | Documentos | `Documentos\Expedix Anexos\<cliente>` | No, para que Word, Excel o el lector de PDF puedan abrirlos |
 | Documentos eliminados (30 días) | `papelera\`, en la carpeta de la cuenta | No |
 | Copia automática diaria de los datos (últimos 15 días) | `respaldos\`, en la carpeta de la cuenta | Sí |
@@ -238,7 +250,7 @@ Si hay varias cuentas en el computador, los documentos de las demás van en `Doc
 **En el computador actual:**
 1. Conecte una USB o un disco externo.
 2. En **Configuración → Documentos y respaldo**, pulse **Voy a formatear o cambiar de computador** y elija la USB.
-3. Espere el resultado. Expedix copia expedientes, recordatorios, documentos y papelera, y comprueba que cada archivo quedó idéntico.
+3. Espere el resultado. Expedix copia expedientes, recordatorios, conversaciones, documentos y papelera, y comprueba que cada archivo quedó idéntico.
 4. **No formatee** si le dice que algo no se pudo copiar o que faltan documentos en ese computador: le muestra cuáles son.
 5. Si hay otras cuentas en el computador, cada una debe hacer su propio respaldo.
 
@@ -253,7 +265,7 @@ Si hay varias cuentas en el computador, los documentos de las demás van en `Doc
 - **Exportar respaldo** copia los datos y los documentos en el momento, sin la papelera.
 - **Restaurar respaldo** reemplaza los datos de la cuenta abierta por los de una copia. Antes guarda los datos actuales y, si hay un archivo distinto con el mismo nombre, lo conserva como «(anterior)».
 
-> **Estas copias van sin cifrar**, para poder restaurarlas en otro equipo. Tienen datos de sus clientes: guárdelas en un lugar privado.
+> **Estas copias van sin cifrar**, para poder restaurarlas en otro equipo. Tienen datos de sus clientes y, si usa *Mensajes*, sus conversaciones y la llave de su cuenta de chat: guárdelas en un lugar privado.
 
 **Al desinstalar no se borran sus datos.** Si reinstala en el mismo computador, todo vuelve a aparecer. Al **formatear** sí se pierden.
 
@@ -280,11 +292,15 @@ Revise su conexión a internet e intente de nuevo. El resto del programa funcion
 **Dice que un archivo no ha llegado desde mi otro computador.**
 Con *Varios equipos*, los documentos salen del computador que los tiene, que debe estar encendido con Expedix abierto. Si ya no tiene ese computador, abra el archivo y elija **Buscar en este computador**, o restaure un respaldo.
 
+**Formateé el computador, ¿pierdo a mis amigos y mis mensajes?**
+No, si restaura un respaldo hecho con la versión 1.22 o posterior. Con *Usar en varios equipos* también vuelven sus amigos y los mensajes de los últimos 30 días. Sin ninguno de los dos, tendría que activar mensajes de nuevo y volver a agregarlos.
+
 **¿Mis datos se envían a algún servidor?**
 Solo si usted activa una función de compartir. Sin ellas, Expedix solo consulta GitHub para saber si hay una versión nueva. Si las usa:
 - La información se **cifra en su computador** antes de salir, y el servicio que la guarda no tiene las claves para leerla.
 - El **portal** publica las etapas, el estado y la nota del expediente que comparta. Los archivos que envía el cliente se borran del servidor cuando Expedix los recibe.
 - **Varios equipos**, **Compartir**, **Trabajo en equipo** y **Asociar cuentas** guardan una copia cifrada de los expedientes; los documentos solo pasan por el servidor mientras llegan al otro computador.
+- **Mensajes** guarda los mensajes cifrados hasta 30 días. El servidor no puede leer los mensajes, los nombres ni los códigos, pero sí sabe qué cuentas son amigas y a qué hora se escriben.
 - La lectura de documentos para organizarlos se hace siempre en su equipo.
 
 ---
@@ -331,6 +347,7 @@ nube.js                 Varios equipos
 equipo.js               Trabajo en equipo
 compartir.js            Compartir expedientes
 oficina.js              Asociar cuentas
+chat.js                 Amigos y mensajes: llaves, cifrado, envío y conversaciones
 traslado.js             Pasar expedientes a otra cuenta
 navegadores.js          Navegadores instalados, para abrir WhatsApp
 renderer/index.html     Esqueleto de la ventana y barra lateral
@@ -342,6 +359,7 @@ renderer/mensajes.js    Mensaje del día
 renderer/animacion.js   Entrada con el logo y movimiento de las vistas
 renderer/organizar.js   Temas y carpetas propuestas para los documentos
 renderer/novedades.js   Novedades de cada versión (se muestran tras actualizar y son las notas en GitHub)
+renderer/chat.js        Vista Mensajes
 renderer/{portal,nube,equipo,compartir,oficina}.js   Qué se comparte en cada función y cómo se combina
 portal/                 Página web del cliente y los archivos SQL de Supabase
 *.test.js               Pruebas, junto al archivo que prueban
@@ -351,7 +369,7 @@ build-afterpack.js, build-seticon.mjs   Ponen el logo y la versión en Expedix.e
 installer.nsi           Solo para compilar desde Linux
 docs/, respaldo/        Diseños y planes; guía para retomar el proyecto en otro computador
 ```
-**Supabase:** los archivos de `portal/` se corren en este orden: `supabase.sql`, `supabase-archivos.sql`, `supabase-nube.sql`, `supabase-nube-archivos.sql`, `supabase-equipo.sql`, `supabase-compartir.sql` y `supabase-oficina.sql`.
+**Supabase:** los archivos de `portal/` se corren en este orden: `supabase.sql`, `supabase-archivos.sql`, `supabase-nube.sql`, `supabase-nube-archivos.sql`, `supabase-equipo.sql`, `supabase-compartir.sql`, `supabase-oficina.sql` y `supabase-chat.sql`.
 
 Las reglas de trabajo del proyecto (seguridad, modelo de datos, migraciones, reglas del negocio) están en el archivo `CLAUDE.md` del repositorio de código.
 
