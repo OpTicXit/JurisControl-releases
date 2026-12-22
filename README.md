@@ -6,7 +6,7 @@ Aplicación de escritorio para **Windows** dirigida a abogados colombianos. Con 
 
 Funciona **sin internet** y guarda la información en su computador. Solo necesita conexión para actualizarse y para las funciones de compartir, que son **opcionales**: el portal del cliente, usar su cuenta en varios equipos y trabajar con otros abogados. Lo que se comparte viaja **cifrado**.
 
-Este documento corresponde a la versión **1.20.0**. Los cambios de cada versión están en [Publicaciones](https://github.com/OpTicXit/JurisControl-releases/releases).
+Este documento corresponde a la versión **1.21.0**. Los cambios de cada versión están en [Publicaciones](https://github.com/OpTicXit/JurisControl-releases/releases).
 
 > **Antes se llamaba JurisControl.** Si ya lo tenía instalado, se actualiza solo a Expedix y conserva sus cuentas, expedientes y documentos.
 
@@ -74,6 +74,7 @@ Si una actualización es **urgente** (corrige un problema importante), Expedix l
 - Datos del cliente: nombre, tipo y número de documento, teléfono, correo, dirección y ciudad.
 - Datos del proceso: radicado, tipo de caso, entidad, juzgado, fecha de apertura, honorarios, estado (Activo, En espera, Cerrado, Archivado) y prioridad.
 - Información adicional de texto libre, que se guarda mientras escribe.
+- La lista de expedientes se filtra por estado, área, etapa y términos, y se ordena con un clic en **Cliente**, **Radicado** o **Próximo término**. Los filtros y el orden se conservan en ese computador hasta que pulse **Quitar filtros** o los cambie; el texto que busca no se guarda.
 - Bitácora de actuaciones: el programa registra algunos hechos solo (por ejemplo, cuando se finaliza una etapa) y usted puede agregar notas propias.
 
 **Áreas del derecho y perfil profesional**
@@ -138,7 +139,7 @@ Términos sugeridos por área (orientativos; el abogado siempre puede cambiarlos
 
 **Papelera y protección contra borrados**
 - Los expedientes y documentos que elimine van a la **Papelera**, donde puede **restaurarlos durante 30 días**. Después se borran solos.
-- **Copia automática diaria** (opcional) a la carpeta que elija: una USB, OneDrive o Google Drive. Los documentos que borre siguen guardados en esa copia.
+- **Copia automática diaria** (opcional) a la carpeta que elija: una USB, OneDrive o Google Drive. Solo copia los documentos nuevos o modificados, y los que borre siguen guardados en esa copia.
 - **Voy a formatear o cambiar de computador:** copia todo a una USB y comprueba cada archivo. Vea la [sección 7](#7-sus-datos-y-respaldos).
 
 **Alertas y notificaciones**
@@ -153,6 +154,7 @@ Términos sugeridos por área (orientativos; el abogado siempre puede cambiarlos
 - **Colores a su gusto:** siete paletas o su propio color, en **Configuración → Mi cuenta**. Los colores de los vencimientos conservan su significado.
 - **Estilos de temporada** en los meses de celebración y **mensaje del día** con un dato curioso. Los dos se pueden apagar.
 - **Modo liviano:** quita transparencias, fondo y animaciones para que el programa vaya más rápido. En computadores modestos se activa solo.
+- **La ventana** se abre con el tamaño y en el lugar donde la dejó.
 - **Guía del programa:** un recorrido paso a paso la primera vez que entra. Puede verla de nuevo con el botón **?** de la barra superior.
 - **Novedades:** después de cada actualización, una ventana le muestra lo nuevo y las correcciones. El historial está en **Configuración → Alertas y sistema → Ver novedades**.
 - **Servicio al cliente:** el botón **Soporte** (barra lateral, Configuración y pantalla de inicio) abre una conversación de WhatsApp con el +57 302 443 2590.
@@ -247,7 +249,7 @@ Si hay varias cuentas en el computador, los documentos de las demás van en `Doc
 4. Abra algunos documentos para confirmar que todo está antes de borrar el respaldo.
 
 ### Otras copias
-- **Copia automática diaria a una carpeta:** cada día copia datos y documentos a la USB, OneDrive o Google Drive que elija. Lo que borre en Expedix sigue en esa copia.
+- **Copia automática diaria a una carpeta:** cada día copia los datos y los documentos nuevos o modificados a la USB, OneDrive o Google Drive que elija. **Copiar ahora** la actualiza en el momento y le dice si algún documento no se pudo copiar. Lo que borre en Expedix sigue en esa copia.
 - **Exportar respaldo** copia los datos y los documentos en el momento, sin la papelera.
 - **Restaurar respaldo** reemplaza los datos de la cuenta abierta por los de una copia. Antes guarda los datos actuales y, si hay un archivo distinto con el mismo nombre, lo conserva como «(anterior)».
 
@@ -320,7 +322,8 @@ Si Electron no arranca después de `npm install`, revise que exista `node_module
 ```
 main.js                 Proceso principal: datos, IPC, alertas, bandeja, respaldos y actualizaciones
 preload.js              Puente seguro window.api entre la interfaz y el proceso principal
-mudanza.js              Respaldo comprobado para formatear o cambiar de computador, y su restauración
+mudanza.js              Respaldo comprobado para formatear o cambiar de computador, su restauración y la copia automática por cambios
+ventana.js              Recuerda el tamaño y la posición de la ventana
 asistente-archivos.js   Reconoce, diagnostica y repara archivos
 lector-anexos.js, lotes-anexos.js, buscar-anexos.js   Leer, organizar y encontrar documentos
 portal-cripto.js, portal-red.js   Portal del cliente: cifrado y conexión
